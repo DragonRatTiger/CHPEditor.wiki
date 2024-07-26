@@ -123,6 +123,16 @@ Example :
 #SelectCG	char-select-1p.bmp
 ```
 
+### #SelectCG2P
+
+Similar to `#SelectCG`, but is used for a character's 2P palette.
+This command does not exist in FeelingPomu2nd. Instead, this command was added to beatoraja.
+
+Example :
+```
+#SelectCG2P	char-select-2p.bmp
+```
+
 ### #CharTex
 
 The secondary image file used by a character. Unlike `#CharBMP`, this image file is used exclusively by `#Texture`. 
