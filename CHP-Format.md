@@ -1,0 +1,144 @@
+# CHP Format
+
+CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-focused applications.
+
+Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/) (outdated) and [beatoraja](https://github.com/exch-bms2/beatoraja).
+
+## Format
+
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and value(s) must be separated by tabs (`\t`).
+
+In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed.
+
+Example :
+```
+// ------------------------
+#CharName	Chara Name
+#Artist	リュウコ
+// ------------------------
+#CharBMP	char-bmp-1p.bmp
+#CharFace	char-face-1p.bmp
+#SelectCG	char-select-1p.bmp
+#CharTex	char-tex-1p.bmp
+// ------------------------
+```
+
+All commands and their values are always case-insensitive. This also applies for rect entries & file names (this will be explained in further detail later). For example, all of these are legal, and are treated as the same command :
+```
+#CharName	Chara Name
+#charname	Chara Name
+#CHARNAME	Chara Name
+```
+
+# Commands
+
+## Character Information
+
+Text-based information about a character and its creator(s).
+
+### #CharName
+
+Specifies the name of the character. This text value rarely appears, and the character's Name Image is displayed instead.
+
+Example :
+```
+#CharName	太郎
+```
+
+### #Artist
+
+Specifies the creator(s) of the character. This usually includes the name of the animator, as well as anyone who assisted in this character's creation/animation (if applicable).
+
+Examples :
+```
+#Artist	リュウコ
+```
+```
+#Artist	リュウコ／キャラデザイナー：ミー
+```
+
+## Bitmaps
+
+Image files referenced for a character's animations.
+
+Because BMP files do not contain alpha channels, some images will select a pixel on the very bottom-right to be used as that image's color key, assuming `#AutoColorSet` is included in the file (CharFace and SelectCG will always use R0,G0,B0 regardless). However, if `#AutoColorSet` is missing, the program will assume that the color key is set to R0,G0,B0. There are no commands for manually setting the color key.
+
+While PNG files are supported (this must be toggled in FeelingPomu2nd), the color key behavior has not yet been explored.
+
+It is unknown how PNG files are treated in FeelingPomu2nd or beatoraja, but they very likely follow the same rules as BMP files. Whether a PNG file's alpha channel is accounted for is currently a mystery, however. There are currently no known characters that use PNG files for textures.
+
+### #CharBMP
+
+Color Set Type : Auto
+
+The primary image file used for a character. This image is referenced by `#Patern` and `#Layer` when displaying animation. The file path given can be case-insensitive.
+
+Example :
+
+```
+#CharBMP	char-bmp-1p.bmp
+```
+
+### #CharBMP2P
+
+Similar to #CharBMP, but is used for a character's 2P palette. If this value exists, a 2P variant of this character will be made selectable in-game.
+
+Example :
+
+```
+#CharBMP2P	char-bmp-2p.bmp
+```
+
+### #CharFace
+
+A 640x480 texture which displays a character's upper-body portrait and full-body portrait. These portraits typically appear during character selection & song options in FeelingPomu2nd.
+
+FeelingPomu2nd have hard-coded rects for these portraits: `x0,y0,w256,h256` for upper-body portrait, and `x320,y0,w320,h480` for full-body portraits. However, beatoraja includes extra commands for changing rect coordinates. (See also: `#CharFaceUpperSize` and `#CharFaceAllSize`)
+
+Example :
+
+```
+#CharFace	char-face-1p.bmp
+```
+
+### #CharFace2P
+
+Similar to #CharBMP, but is used for a character's 2P palette. 
+
+Example :
+
+```
+#CharFace2P	char-face-2p.bmp
+```
+
+### #SelectCG
+
+The miniature player icon that displays during character selection in FeelingPomu2nd.
+
+Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd (however, this command was added in beatoraja). It's assumed that any filename passed into `#SelectCG` must include `1p` in its file name if 2P palette is supported, so that `1p` can automatically be replaced with `2p`. Despite this, some characters with 2P palettes will only have their 1P icon.
+
+Example :
+
+```
+#SelectCG	char-select-1p.bmp
+```
+
+### #CharTex
+
+The secondary image file used by a character. Unlike `#CharBMP`, this image file is used exclusively by `#Texture`. 
+
+Example :
+
+```
+#CharTex	char-tex-1p.bmp
+```
+
+### #CharTex2P
+
+Similar to `#CharTex`, but is used for a character's 2P palette.
+
+Example :
+
+```
+#CharTex2P	char-tex-2p.bmp
+```
