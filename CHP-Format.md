@@ -6,7 +6,7 @@ Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web
 
 ## Format
 
-All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and value(s) must be separated by tabs (`\t`).
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`).
 
 In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed.
 
