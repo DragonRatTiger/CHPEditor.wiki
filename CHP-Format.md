@@ -1,12 +1,12 @@
 # CHP Format
 
-CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-focused applications.
+CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-supported applications.
 
 Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/) (outdated) and [beatoraja](https://github.com/exch-bms2/beatoraja).
 
 ## Format
 
-All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`).
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`), and any empty values will be ignored.
 
 In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed.
 
@@ -32,7 +32,7 @@ All commands and their values are always case-insensitive. This also applies for
 
 # Commands
 
-## Character Information
+## Chara Info
 
 Text-based information about a character and its creator(s).
 
@@ -153,6 +153,60 @@ Example :
 #CharTex2P	char-tex-2p.bmp
 ```
 
+## Chara Settings
+
+Various settings for how character animations should be handled and displayed.
+
+### #AutoColorSet
+
+Determines if a character's spritesheets should use a color key for transparency, via. selecting the bottom-right pixel of each spritesheet. If this command is excluded from the CHP file, the color key will default to R0,G0,B0 (black). This command does not affect the color key for CharFace & SelectCG.
+
+Example :
+
+```
+#AutoColorSet
+```
+
+### #Anime
+
+Sets the default animation framerate in milliseconds. 
+
+Example :
+
+```
+#Anime	50	// 50ms is 0.05 seconds per frame, aka. 20fps
+```
+
+### #Size
+
+Sets the character's resolution in pixels. The values set the character's width and height, respectively. 167x271 is the standard resolution, but any value is possible.
+
+Example :
+
+```
+#Size	167	271
+```
+
+### #Wait
+
+Set's the character's Idle animation loop count, before determining which animation to switch to based on the user's performance.
+
+Example :
+
+```
+#Wait	1
+```
+
+### #Data
+
+Determines the hexadecimal base size, which controls how many rects can be used. The default value is 16 (16^2 -> 256 max rects).
+
+Example :
+
+```
+#Data	16
+```
+
 # Sources
 
 Documentation on the CHP file format, as well as the creation of CHPEditor itself, would not be possible without the previous documentation created several years ago, now preserved by The Internet Archive. There is still more research to be done.
@@ -160,7 +214,9 @@ Documentation on the CHP file format, as well as the creation of CHPEditor itsel
 Colorful Canvas Series Portal : https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/
 
 Story of Namidaame - Pomyu Chara Creation Course Part I : https://web.archive.org/web/20220812155722/http://storyof.namidaame.com/yy_pce.htm
+
 Story of Namidaame - Pomyu Chara Creation Course Part II : https://web.archive.org/web/20220812151526/http://storyof.namidaame.com/yy_tec.htm
+
 Yukiiro's Pomyu Chara Webpage : https://web.archive.org/web/20151004013142/http://yukiiro.info/pomu/
 
 beatoraja's Pomyu Chara loader Java file : https://github.com/exch-bms2/beatoraja/blob/master/src/bms/player/beatoraja/skin/PomyuCharaLoader.java
