@@ -49,12 +49,9 @@ Example :
 
 Specifies the creator(s) of the character. This usually includes the name of the animator, as well as anyone who assisted in this character's creation/animation (if applicable).
 
-Examples :
+Example :
 ```
 #Artist	リュウコ
-```
-```
-#Artist	リュウコ／キャラデザイナー：ミー
 ```
 
 ## Bitmaps
