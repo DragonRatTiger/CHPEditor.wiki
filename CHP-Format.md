@@ -58,11 +58,9 @@ Example :
 
 Image files referenced for a character's animations.
 
-Because BMP files do not contain alpha channels, some images will select a pixel on the very bottom-right to be used as that image's color key, assuming `#AutoColorSet` is included in the file (CharFace and SelectCG will always use R0,G0,B0 regardless). However, if `#AutoColorSet` is missing, the program will assume that the color key is set to R0,G0,B0. There are no commands for manually setting the color key.
+Because BMP files do not contain alpha channels, some images will select a pixel on the very bottom-right to be used as that image's color key, assuming `#AutoColorSet` is included in the file. However, if `#AutoColorSet` is missing, the program will assume that the color key is set to R0,G0,B0 (NOTE: CharFace will always use R0,G0,B0 and SelectCG will always use R0,G0,B0,A0 regardless). There are no commands for manually setting the color key.
 
-While PNG files are supported (this must be toggled in FeelingPomu2nd), the color key behavior has not yet been explored.
-
-It is unknown how PNG files are treated in FeelingPomu2nd or beatoraja, but they very likely follow the same rules as BMP files. Whether a PNG file's alpha channel is accounted for is currently a mystery, however. There are currently no known characters that use PNG files for textures.
+PNG files are supported on FeelingPomu2nd, but you must choose between BMP and PNG support. Beatoraja is able to support BMP and PNG files regardless. The color key rule still applies to PNG files, but will also account for the alpha channel.
 
 ### #CharBMP
 
