@@ -4,6 +4,8 @@ CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PM
 
 Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/) (outdated) and [beatoraja](https://github.com/exch-bms2/beatoraja).
 
+_**This documentation is still a work in progress. Some information will be missing or potentially incorrect.**_
+
 ## Format
 
 All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`), and any empty values will be ignored.
