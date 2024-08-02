@@ -268,6 +268,8 @@ The first and most basic animation command. The first value takes the animation 
 
 Everything drawn in `#Patern` can not cross the boundaries set by `#Size`, and are cropped accordingly if they exceed the character's size.
 
+`#CharBMP` is used for this command.
+
 (This command name is a misspelling of "Pattern".)
 
 Example :
@@ -279,6 +281,8 @@ Example :
 ### #Texture
 
 The second and most advanced animation command, drawn on top of `#Patern`. The first value takes the animation ID, the second value takes rects, the third value takes rects as offsets/scales, and the fourth/fifth values take alpha/angle respectively.
+
+`#CharTex` is used for this command.
 
 For the third value, the x/y position of a Rect is used to offset the position of a texture, while the difference in its width/height relative to the rect specified in the second value is used to scale said texture.
 
@@ -316,6 +320,8 @@ Unlike `#Patern` and `#Layer`, `#Texture` is allowed to cross the boundaries set
 ### #Layer
 
 The final and somewhat advanced command, drawn on top of `#Patern` and `#Texture`. Behaves similarly to `#Texture`, but lacks alpha/angle support, and can not cross the boundaries set by `#Size`.
+
+`#CharBMP` is used for this command.
 
 Example :
 
