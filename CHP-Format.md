@@ -64,11 +64,13 @@ Because BMP files do not contain alpha channels, some images will select a pixel
 
 PNG files are supported on FeelingPomu2nd, but you must choose between BMP and PNG support. Beatoraja is able to support BMP and PNG files regardless. The color key rule still applies to PNG files, but will also account for the alpha channel.
 
+All file paths given are case-insensitive.
+
 ### #CharBMP
 
 Color Set Type : Auto
 
-The primary image file used for a character. This image is referenced by `#Patern` and `#Layer` when displaying animation. The file path given can be case-insensitive.
+The primary image file used for a character. This image is referenced by `#Patern` and `#Layer` when displaying animation.
 
 Example :
 
@@ -118,16 +120,6 @@ Example :
 
 ```
 #SelectCG	char-select-1p.bmp
-```
-
-### #SelectCG2P
-
-Similar to `#SelectCG`, but is used for a character's 2P palette.
-This command does not exist in FeelingPomu2nd. Instead, this command was added to beatoraja.
-
-Example :
-```
-#SelectCG2P	char-select-2p.bmp
 ```
 
 ### #CharTex
@@ -196,13 +188,170 @@ Example :
 
 ### #Data
 
-Determines the hexadecimal base size, which controls how many rects can be used. The default value is 16 (16^2 -> 256 max rects).
+Determines the hexadecimal base size, which controls how many rects can be created. The default value is 16 (16^2 -> 256 max rects).
 
 Example :
 
 ```
 #Data	16
 ```
+
+## Animation Data
+
+### #00~#FF
+
+Each entry contains a Rect (x, y, width, height), which determines which portion of the bitmap to display when called, or where to position/scale that portion of the bitmap when called. The maximum number of rects that can be created are determined by the value of `#Data` powered by 2. By default, 256 (16^2) total Rects can be created.
+
+Note that `#00` and `#01` are used for Name Image and Background respectively (but you can still use these values in your animations). Outside of this, `#02`~`#FF` can be used for anything.
+
+These entries are case-insensitive, but it's undetermined whether this behavior changes when a higher `#Data` value is introduced. (This might be the case in beatoraja, but more research needs to be done.)
+
+Example :
+
+```
+#00	1	1633	131	29
+// Assuming this file follows standard FeelingPomu2nd sizes, 131x29 is the standard resolution for name images
+#01	1	1	167	271
+// Assuming this file follows standard FeelingPomu2nd sizes, 167x271 is the standard resolution for background
+
+#02	169	1	167	271
+#03	337	1	167	271
+#04	505	1	167	271
+#05	673	1	167	271
+#06	841	1	167	271
+#07	1009	1	167	271
+#08	1177	1	167	271
+
+#09	1	273	167	271
+#0A	169	273	167	271
+#0B	337	273	167	271
+#0C	505	273	167	271
+#0D	673	273	167	271
+#0E	841	273	167	271
+#0F	1009	273	167	271
+#10	1177	273	167	271
+```
+
+### #Flame
+
+Overrides `#Anime` for the specified animation. (This command name is a misspelling of "Frame".)
+
+Example :
+
+```
+#Flame	14	75	// Set State 14 (Dance) animation speed to 75ms per frame
+```
+
+### #Loop
+
+Determines at which frame to begin looping the rest of the specified animation. This command only applies to clear animations (Lose/Win/Fever Win).
+
+Example :
+
+```
+#Loop	15	9	// Loop from frame #9 onwards
+```
+
+## Timeline Data
+
+These commands will display frames based on the data entries listed. Each data entry is marked as one keyframe, and multiple are combined to display an animation.
+
+When `--` is included as a keyframe, this will interpolate the two keyframes between it. More `--` entries will increase the duration of that interpolated animation.
+
+While CHPEditor is able to accommodate, all values for a specified animation must have equal frame counts. While this behavior hasn't been examined in FeelingPomu2nd, mismatched frame count can cause a character to fail to load on beatoraja.
+
+None of these commands are explicitly required, and an animation can have no animation at all.
+
+### #Patern
+
+The first and most basic animation command. The first value takes the animation ID, and the second value only takes rects. `#Patern` does not allow for offsetting, scaling, rotating, or opacity. Unlike the other commands, only one `#Patern` can be used per animation.
+
+Everything drawn in `#Patern` can not cross the boundaries set by `#Size`, and are cropped accordingly if they exceed the character's size.
+
+(This command name is a misspelling of "Pattern".)
+
+Example :
+
+```
+#Patern	1	0203040506070809	// Uses entries #02, #03, #04, #05, #06, #07, #08, and #09
+```
+
+### #Texture
+
+The second and most advanced animation command, drawn on top of `#Patern`. The first value takes the animation ID, the second value takes rects, the third value takes rects as offsets/scales, and the fourth/fifth values take alpha/angle respectively.
+
+For the third value, the x/y position of a Rect is used to offset the position of a texture, while the difference in its width/height relative to the rect specified in the second value is used to scale said texture.
+
+Example :
+
+```
+#Texture	07	101010101010	C0C0C0C0C0C0
+// Assuming #10 was set to (1,1,100,100) and #C0 was set to (-12,-24,150,150), this texture would draw at x:-12,y:-24 (relative to chara position) and be scaled to 150% of its original size.
+```
+
+For the fourth value, `00` through `FF` in hexadecimal value determines the opacity of the frame being drawn, regardless of `#Data` settings. 
+
+This value is optional, and can be left blank. However, if Angle is used, you must set the alpha value.
+
+Example :
+
+```
+#Texture	07	101010101010	C0C0C0C0C0C0	00--FFFF--00
+// This texture will fade from transparent to opaque, and back to transparent.
+```
+
+For the fifth value, `00` through `FF` in hexadecimal value determines the angle of the frame being drawn, regardless of `#Data` settings. The angle is determined using this math: (x * (360/256)). It's important to note that `FF` does not equal 360°, but instead equals 358.59375°. Use `00` for a 0°/360° angle instead.
+
+This value is optional, and can be left blank.
+
+Example :
+
+```
+#Texture	07	101010101010	C0C0C0C0C0C0	00--FFFF--00	00--------80
+// This texture will rotate from 0° to 180°.
+```
+
+Unlike `#Patern` and `#Layer`, `#Texture` is allowed to cross the boundaries set by `#Size`, and can be positioned anywhere on the screen, relative to the character's position on the screen.
+
+### #Layer
+
+The final and somewhat advanced command, drawn on top of `#Patern` and `#Texture`. Behaves similarly to `#Texture`, but lacks alpha/angle support, and can not cross the boundaries set by `#Size`.
+
+Example :
+
+```
+#Layer	06	B0B1B2B3B4B5B6B7	FFFFC4C5C6C7FFFF
+```
+
+## Beatoraja Exclusive Commands
+
+Pomyu Chara support was added to beatoraja on Feburary 2018, and with it came a few new commands. However, there has been no sight of any Pomyu Charas making use of these commands, primarily due to a lack of recently created Pomyu Charas ever existing (or may be unknown at this time).
+
+These commands have not been researched, mainly due to a lack of beatoraja skins that make researching these behaviors possible. Everything listed below is speculated behavior.
+
+### #SelectCG2P
+
+Similar to `#SelectCG`, but is used for a character's 2P palette.
+
+Example :
+```
+#SelectCG2P	char-select-2p.bmp
+```
+
+### #CharFaceUpperSize / #CharFaceAllSize
+
+Overrides the default, hard-coded rects for `#CharFace`.
+
+Example :
+
+```
+#CharFaceUpperSize	0	0	320	320
+#CharFaceAllSize	320	0	480	640
+```
+
+
+***
+
 
 # Sources
 
