@@ -355,6 +355,13 @@ Example :
 #CharFaceAllSize	320	0	480	640
 ```
 
+### #Frame
+
+Alternate command name for `#Flame`.
+
+### #Pattern
+
+Alternate command name for `#Patern`.
 
 ***
 
