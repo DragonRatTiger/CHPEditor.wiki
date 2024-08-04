@@ -114,7 +114,7 @@ Example :
 
 The miniature player icon that displays during character selection in FeelingPomu2nd.
 
-Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd (however, this command was added in beatoraja). It's assumed that any filename passed into `#SelectCG` must include `1p` in its file name if 2P palette is supported, so that `1p` can automatically be replaced with `2p`. Despite this, some characters with 2P palettes will only have their 1P icon.
+Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd (however, this command was added in beatoraja).
 
 Example :
 
