@@ -232,6 +232,8 @@ Example :
 #10	1177	273	167	271
 ```
 
+However, legacy Pomyu Charas only use integers to register Rect entries, despite their animations still calling for hexadecimal values. This means that legacy Pomyu Charas can only use up to 100 Rects (`#00`~`#99`).
+
 ### #Flame
 
 Overrides `#Anime` for the specified animation. (This command name is a misspelling of "Frame".)
