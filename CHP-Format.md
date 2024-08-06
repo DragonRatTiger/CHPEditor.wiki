@@ -335,7 +335,7 @@ Example :
 
 Pomyu Chara support was added to beatoraja on Feburary 2018, and with it came a few new commands. However, there has been no sight of any Pomyu Charas making use of these commands, primarily due to a lack of recently created Pomyu Charas ever existing (or may be unknown at this time).
 
-These commands have not been researched, mainly due to a lack of beatoraja skins that make researching these behaviors possible. Everything listed below is speculated behavior.
+These commands have not been researched, mainly due to a lack of beatoraja skins and characters that make researching these behaviors possible. Everything listed below is speculated behavior.
 
 ### #SelectCG2P
 
