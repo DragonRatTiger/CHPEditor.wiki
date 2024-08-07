@@ -92,7 +92,7 @@ Example :
 
 A 640x480 texture which displays a character's upper-body portrait and full-body portrait. These portraits typically appear during character selection & song options in FeelingPomu2nd.
 
-FeelingPomu2nd have hard-coded rects for these portraits: `x0,y0,w256,h256` for upper-body portrait, and `x320,y0,w320,h480` for full-body portraits. However, beatoraja includes extra commands for changing rect coordinates. (See also: `#CharFaceUpperSize` and `#CharFaceAllSize`)
+FeelingPomu2nd have hard-coded rects for these portraits: `x0,y0,w256,h256` for upper-body portrait, and `x320,y0,w320,h480` for full-body portraits.
 
 Example :
 
@@ -114,7 +114,7 @@ Example :
 
 The miniature player icon that displays during character selection in FeelingPomu2nd.
 
-Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd (however, this command was added in beatoraja).
+Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd.
 
 Example :
 
@@ -204,7 +204,7 @@ Each entry contains a Rect (x, y, width, height), which determines which portion
 
 Note that `#00` and `#01` are used for Name Image and Background respectively (but you can still use these values in your animations). Outside of this, `#02`~`#FF` can be used for anything.
 
-These entries are case-insensitive, but it's undetermined whether this behavior changes when a higher `#Data` value is introduced. (This might be the case in beatoraja, but more research needs to be done.)
+These entries are case-insensitive, but it's undetermined whether this behavior changes when a higher `#Data` value is introduced. This might be the case in beatoraja, but more research needs to be done.
 
 Example :
 
@@ -232,7 +232,7 @@ Example :
 #10	1177	273	167	271
 ```
 
-However, legacy Pomyu Charas only use integers to register Rect entries, despite their animations still calling for hexadecimal values. This means that legacy Pomyu Charas can only use up to 100 Rects (`#00`~`#99`).
+However, legacy Pomyu Charas only use integers to register Rect entries, despite their animations still calling for hexadecimal values. This means that legacy Pomyu Charas can only use up to 100 Rects (`#00`~`#99`) no matter what.
 
 ### #Flame
 
@@ -262,7 +262,7 @@ When `--` is included as a keyframe, this will interpolate the two keyframes bet
 
 While CHPEditor is able to accommodate, all values for a specified animation must have equal frame counts. While this behavior hasn't been examined in FeelingPomu2nd, mismatched frame count can cause a character to fail to load on beatoraja.
 
-None of these commands are explicitly required, and an animation can have no animation at all.
+None of these commands are explicitly required, and an animation can have no keyframes at all.
 
 ### #Patern
 
@@ -321,7 +321,7 @@ Unlike `#Patern` and `#Layer`, `#Texture` is allowed to cross the boundaries set
 
 ### #Layer
 
-The final and somewhat advanced command, drawn on top of `#Patern` and `#Texture`. Behaves similarly to `#Texture`, but lacks alpha/angle support, and can not cross the boundaries set by `#Size`.
+The final and somewhat advanced animation command, drawn on top of `#Patern` and `#Texture`. Behaves similarly to `#Texture`, but lacks alpha/angle support, and can not cross the boundaries set by `#Size`.
 
 `#CharBMP` is used for this command.
 
