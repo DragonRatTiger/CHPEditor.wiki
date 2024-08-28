@@ -25,7 +25,7 @@ Example :
 // ------------------------
 ```
 
-All commands and their values are always case-insensitive. This also applies for rect entries & file names (this will be explained in further detail later). For example, all of these are legal, and are treated as the same command :
+All commands and their values are always case-insensitive. This also applies for rect entries (except for higher Data values (beatoraja only?)) & file names (this will be explained in further detail later). For example, all of these are legal, and are treated as the same command :
 ```
 #CharName	Chara Name
 #charname	Chara Name
