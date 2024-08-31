@@ -25,7 +25,7 @@ Example :
 // ------------------------
 ```
 
-All commands and their values are always case-insensitive. This also applies for rect entries (except for higher Data values (beatoraja only?)) & file names (this will be explained in further detail later). For example, all of these are legal, and are treated as the same command :
+All commands and their values are always case-insensitive. This also applies for rect entries (except for higher Data values (beatoraja only?)) & file names. For example, all of these are legal, and are treated as the same command :
 ```
 #CharName	Chara Name
 #charname	Chara Name
@@ -62,7 +62,7 @@ Image files referenced for a character's animations.
 
 Because BMP files do not contain alpha channels, some images will select a pixel on the very bottom-right to be used as that image's color key, assuming `#AutoColorSet` is included in the file. However, if `#AutoColorSet` is missing, the program will assume that the color key is set to R0,G0,B0 (NOTE: CharFace will always use R0,G0,B0 and SelectCG will always use R0,G0,B0,A0 regardless). There are no commands for manually setting the color key.
 
-PNG files are supported on FeelingPomu2nd, but you must choose between BMP and PNG support. Beatoraja is able to support BMP and PNG files regardless. The color key rule still applies to PNG files, but will also account for the alpha channel.
+PNG files are also supported on FeelingPomu2nd, but the alpha channel is not supported. Beatoraja is able to support both files, and has no issue supporting the PNG's alpha channel.
 
 All file paths given are case-insensitive.
 
