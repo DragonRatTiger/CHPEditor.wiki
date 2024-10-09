@@ -69,7 +69,7 @@ Images with alpha channels are not supported, and will appear warped if the user
 
 # beatoraja
 
-beatoraja is the only other program that supports Pomyu Charas. However, Pomyu Chara support is limited & broken, and many aspects of Pomyu Charas do not display correctly.
+beatoraja is the only other program that supports Pomyu Charas. However, Pomyu Chara support is limited, and many aspects of Pomyu Charas do not display correctly.
 
 ## Commands
 
