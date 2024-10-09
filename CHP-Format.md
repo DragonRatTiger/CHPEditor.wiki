@@ -10,8 +10,6 @@ Lots of new information has been discovered, and the current information is a me
 
 CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-supported applications.
 
-Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/) (outdated) and [beatoraja](https://github.com/exch-bms2/beatoraja) (limited support).
-
 _**This documentation is still a work in progress. Some information will be missing or potentially incorrect.**_
 
 ## Format
