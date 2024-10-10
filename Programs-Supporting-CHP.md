@@ -1,4 +1,4 @@
-Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/) and [beatoraja](https://github.com/exch-bms2/beatoraja).
+Below is a list of programs that will load & display CHP files; Support varies between applications.
 
 | Legend | Note |
 | ------ | ---- |
@@ -7,7 +7,7 @@ Currently, only two applications utilize CHP files: [FeelingPoMu2nd](https://web
 | ❌ | No support |
 | ❔ | Unknown |
 
-# FeelingPoMu2nd
+# [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/)
 
 FeelingPoMu2nd provides the best support for Pomyu Charas, despite its 20+ year age. However, users may have a degraded experience if running Windows 8 or higher.
 
@@ -67,7 +67,7 @@ Images with alpha channels are not supported, and will appear warped if the user
 |  17 | Fever Win | ✔ | - |
 |  18 | Attacked by Ojama | ✔ | - |
 
-# beatoraja
+# [beatoraja](https://github.com/exch-bms2/beatoraja)
 
 beatoraja is the only other program that supports Pomyu Charas. However, Pomyu Chara support is limited, and many aspects of Pomyu Charas do not display correctly.
 
