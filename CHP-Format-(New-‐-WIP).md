@@ -1,0 +1,56 @@
+CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-supported applications.
+
+# Format
+
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (`' '`). Empty values are ignored.
+
+In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed. `/` can also be used, but must be at the very beginning of the line.
+
+Example :
+```
+// ------------------------
+#CharName	Chara Name
+#Artist	リュウコ
+// ------------------------
+#CharBMP	char-bmp-1p.bmp
+#CharFace	char-face-1p.bmp
+#SelectCG	char-select-1p.bmp
+#CharTex	char-tex-1p.bmp
+// ------------------------
+```
+
+All commands and their values are always case-insensitive. This also applies for rect entries & file names. For example, all of these are legal, and are treated as the same command :
+```
+#CharName	Chara Name
+#charname	Chara Name
+#CHARNAME	Chara Name
+```
+
+# Animation & Timeline
+
+CHP supports a total of 18 States, each triggered based on specific conditions in-game. Each state will play an animation either once or loop until the state changes. Required/optional/unsupported animations depends on the program.
+
+Below is a list of states and how they're typically triggered, according to FeelingPomu2nd :
+| ID  | Name | Trigger | Notes | Looping |
+| --- | ----- | -------- | --- | :---: |
+|  1  | Neutral | - | Default idle animation. Continues playing if there are no notes to respond to before the end of the idle animation. If a note is responded to, States 6-12 can be triggered based on how the note is hit + the side the character is on, after the animation finishes. | ✔ |
+|  2  | Second | 50% or higher gauge | Between 50% and 75% gauge, this animation replaces Neutral. At >75% gauge, Neutral & Second alternate. | ✔ |
+|  3  | Ojama | Rival sets off Ojama | Rival side | ✔ |
+|  4  | Miss | Miss a note | Player side | ❌ |
+|  5  | Standing | Plays once at the beginning of a song | - | ❌ |
+|  6  | Fever | Hitting perfect | Player side | ❌ |
+|  7  | Great | Hitting great | Player side | ❌ |
+|  8  | Good | Hitting good | Player side | ❌ |
+|  9  | Player hits Bad | Player hits bad | Rival side | ❌ |
+|  10 | Player hits Fever | Player hits perfect | Rival side | ❌ |
+|  11 | Player hits Great | Player hits great | Rival side | ❌ |
+|  12 | Player hits Good | Player hits good | Rival side | ❌ |
+|  13 | Unknown | - | There is no knowledge over what this state is for or how it's triggered. Documentation has not been found anywhere, live or archived. | ❔ |
+|  14 | Dance | "Dance" Ojama must be active | Rival side; The character's animation will be overlayed on top of the gameplay area, disturbing the player's ability to see the notes. | ✔ |
+|  15 | Win | Clear the song with less than 100% gauge (Player Side) / Player fails the song (Rival side) | - | ✔ |
+|  16 | Lose | Fail the song (Player Side) / Player clears the song (Rival side) | - | ✔ |
+|  17 | Fever Win | Clear the song with 100% gauge | Player side | ✔ |
+|  18 | Attacked by Ojama | Rival sets off Ojama | Player side | ✔ |
+
+# Commands
+
