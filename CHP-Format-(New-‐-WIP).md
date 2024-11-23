@@ -1,6 +1,6 @@
 CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-supported applications.
 
-# Command Format
+# Format
 
 All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (`' '`). Empty values are ignored.
 
