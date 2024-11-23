@@ -38,7 +38,7 @@ Below is a list of states and how they're typically triggered, according to Feel
 |  3  | Ojama | Rival sets off Ojama | Rival side | ✔ |
 |  4  | Miss | Miss a note | Player side | ❌ |
 |  5  | Standing | Plays once at the beginning of a song | - | ❌ |
-|  6  | Fever | Hitting perfect | Player side | ❌ |
+|  6  | Fever | Hitting great while at 100% gauge | Player side | ❌ |
 |  7  | Great | Hitting great | Player side | ❌ |
 |  8  | Good | Hitting good | Player side | ❌ |
 |  9  | Player hits Bad | Player hits bad | Rival side | ❌ |
