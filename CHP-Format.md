@@ -1,6 +1,8 @@
 **THIS PAGE NEEDS TO BE UPDATED!!!**
 
-Lots of new information has been discovered, and the current information is a mess to read. This page will be rewritten once I have the time to do so.
+Lots of new information has been discovered, some bits of information written here is incorrect, and the current information is overall a mess to read. [A new page is currently being written](https://github.com/DragonRatTiger/CHPEditor/wiki/CHP-Format-(New-%E2%80%90-WIP)), but isn't finished yet.
+
+Thank you for your patience. 🙇‍♀️
 
 
 ***
