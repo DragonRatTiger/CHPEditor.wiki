@@ -38,7 +38,7 @@ There are currently 8 possible textures that can be loaded. Every single texture
 | `#SelectCG` | The character's miniature icon. In FeelingPomu2nd, this icon appears during character selection. |
 | `#CharBMP2P` | The 2P variant of `#CharBMP`. If unavailable, the texture loaded by `#CharBMP` is used instead. |
 | `#CharTex2P` | The 2P variant of `#CharTex`. If unavailable, the texture loaded by `#CharTex` is used instead. |
-| `#CharFace2P` | The 2P variant of `#CharFace`. If unavailable, the texture loaded by `#CharFace2P` is used instead. |
+| `#CharFace2P` | The 2P variant of `#CharFace`. If unavailable, the texture loaded by `#CharFace` is used instead. |
 | `#SelectCG2P` | The 2P variant of `#SelectCG`. While this command is not supported in FeelingPomu2nd, this command was later added to beatoraja. If unavailable, the texture loaded by `#SelectCG` is used instead. |
 
 ## Behavior in FeelingPomu2nd
