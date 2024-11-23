@@ -26,6 +26,25 @@ All commands and their values are always case-insensitive. This also applies for
 #CHARNAME	Chara Name
 ```
 
+# Textures
+
+There are currently 8 possible commands used to load a texture. Every single texture is optional, and can be loaded through a local, case-insensitive file path. Image format support is dependent on the program, but any common image format should be safe.
+
+| Command | Usage |
+| --- | --- |
+| `#CharBMP` | The primary spritesheet used by a character. Utilized by `#Patern` and `#Layer`. |
+| `#CharBMP2P` | The 2P variant of `#CharBMP`. If unavailable, the texture loaded by `#CharBMP` is used instead. |
+| `#CharTex` | The secondary spritesheet used by a character. Utilized by `#Texture`. |
+| `#CharTex2P` | The 2P variant of `#CharTex`. If unavailable, the texture loaded by `#CharTex` is used instead. |
+| `#CharFace` | The character's render, typically separated into two sprites on a single texture. In FeelingPomu2nd, the smaller sprite is used during character selection, and the larger sprite is used during song loading & the results screen, showing off the rival character's full render. |
+| `#CharFace2P` | The 2P variant of `#CharFace`. If unavailable, the texture loaded by `#CharFace2P` is used instead. |
+| `#SelectCG` | The character's miniature icon. In FeelingPomu2nd, this icon appears during character selection. |
+| `#SelectCG2P` | The 2P variant of `#SelectCG`. While this command is not supported in FeelingPomu2nd, this command was later added to beatoraja. If unavailable, the texture loaded by `#SelectCG` is used instead. |
+
+## Behavior in FeelingPomu2nd
+
+BMP files are standard in FeelingPomu2nd, but any common image format is typically supported. However, FeelingPomu2nd lacks support for an alpha channel. If an image contains an alpha channel, the game will attempt to ignore it. As a result, some images with alpha channels could become distorted when loaded.
+
 # Animation & Timeline
 
 CHP supports a total of 18 States, each triggered based on specific conditions in-game. Each state will play an animation either once or loop until the state changes. Required/optional/unsupported animations depends on the program.
