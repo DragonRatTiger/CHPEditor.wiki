@@ -28,7 +28,7 @@ All commands and their values are always case-insensitive. This also applies for
 
 # Textures
 
-There are currently 8 possible commands used to load a texture. Every single texture is optional, and can be loaded through a local, case-insensitive file path. Image format support is dependent on the program, but any common image format should be safe.
+There are currently 8 possible textures that can be loaded. Every single texture is optional, and can be loaded through a local, case-insensitive file path. Image format support is dependent on the program, but any common image format should be safe.
 
 | Command | Usage |
 | --- | --- |
