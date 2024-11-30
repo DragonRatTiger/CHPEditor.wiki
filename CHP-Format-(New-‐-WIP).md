@@ -41,6 +41,10 @@ There are currently 8 possible textures that can be loaded. Every single texture
 | `#CharFace2P` | The 2P variant of `#CharFace`. If unavailable, the texture loaded by `#CharFace` is used instead. |
 | `#SelectCG2P` | The 2P variant of `#SelectCG`. While this command is not supported in FeelingPomu2nd, this command was later added to beatoraja. If unavailable, the texture loaded by `#SelectCG` is used instead. |
 
+Since BMP files are commonplace for Pomyu Chara textures, they often lack an alpha channel. To utilize alphas, the bottom-right pixel of the image is used as the color key. For example, if the bottom-right pixel is RGBA`255,0,255,255`, any pixel that matches these values are not drawn on-screen.
+
+Exceptions to this rule are `CharFace`/`CharFace2P`, where the color key is always pure black (`255,255,255,255`), and `SelectCG`/`SelectCG2P`, where they have no color key.
+
 ## Behavior in FeelingPomu2nd
 
 BMP files are standard in FeelingPomu2nd, but any common image format is typically supported. However, FeelingPomu2nd lacks support for an alpha channel. If an image contains an alpha channel, the game will attempt to ignore it. As a result, some images with alpha channels could become distorted when loaded.
