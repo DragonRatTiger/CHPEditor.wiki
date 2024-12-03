@@ -68,9 +68,9 @@ BMP files are standard in FeelingPomu2nd, but any common image format is typical
 
 # Animation & Timeline
 
-CHP supports a total of 18 States, each triggered based on specific conditions in-game. Each state will play an animation either once or loop until the state changes. Required/optional/unsupported animations depends on the program.
+CHP supports a total of 18 Animations, each triggered based on specific conditions in-game. Each animation will play either once or loop until the animation changes. Required/optional/unsupported animations depends on the program.
 
-Animations are created through the use of the `#Patern`, `#Texture`, or `#Layer` commands, which contains the State ID & its frames. The speed of the animation inherits the value of `#Anime` by default, but can be modified by `#Flame` (misspelling of "frame") per state. Every animation command must have an equal number of frames, or safely fallback to the least number of frames to avoid unexpected behavior.
+Animations are created through the use of the `#Patern`, `#Texture`, or `#Layer` commands, which contains the Animation ID & its frames. The speed of the animation inherits the value of `#Anime` by default, but can be modified by `#Flame` (misspelling of "frame") per animation. Every animation command must have an equal number of frames, or safely fallback to the least number of frames to avoid unexpected behavior.
 
 Example :
 
@@ -78,12 +78,12 @@ Example :
 #Patern	1	0203040506070809
 #Patern	1	0F0F0F0F0F0F0F0F	FEFEFEFEFEFEFEFE
 #Layer	1	2425262728292A2B	
-// There can be any number of #Patern, #Texture, and #Layer commands in a single state.
+// There can be any number of #Patern, #Texture, and #Layer commands in a single animation.
 
 #Flame	2	50
 #Patern	2	101213141516
 #Texture	2	AAABACADAEAF
-// Using the #Flame command, we can change the speed of State 2's animation to a value other than #Anime's value (which is currently 83ms per frame).
+// Using the #Flame command, we can change the speed of Animation 2 to a value other than #Anime's value (which is currently 83ms per frame).
 
 #Loop	3	5
 #Patern	3	5051525354606162636465666768696A
@@ -95,13 +95,13 @@ Example :
 #Texture	4	B0B1B2B3B4
 #Layer	4	C0C1C2C3C4C5C6C7
 // Do not create an unequal amount of frames! This may create unintended behavior for applications not designed to handle this.
-// As a note for programmers, you should use the least number of frames as a fallback, to avoid unexpected behavior.
+// As a note for programmers, you should use the least number of frames as a fallback, to avoid unusual behavior.
 ```
 
-Below is a list of states and how they're typically triggered, according to FeelingPomu2nd :
+Below is a list of animations and how they're typically triggered, according to FeelingPomu2nd :
 | ID  | Name | Trigger | Notes | Looping |
 | --- | ----- | -------- | --- | :---: |
-|  1  | Neutral | - | Default idle animation. Continues playing if there are no notes to respond to before the end of the idle animation. If a note is responded to, States 6-12 can be triggered based on how the note is hit + the side the character is on, after the animation finishes. | ✔ |
+|  1  | Neutral | - | Default idle animation. Continues playing if there are no notes to respond to before the end of the idle animation. If a note is responded to, Animations 6-12 can be triggered based on how the note is hit + the side the character is on, after the animation finishes. | ✔ |
 |  2  | Second | 50% or higher gauge | Between 50% and 75% gauge, this animation replaces Neutral. At >75% gauge, Neutral & Second alternate. | ✔ |
 |  3  | Ojama | Rival sets off Ojama | Rival side | ✔ |
 |  4  | Miss | Miss a note | Player side | ❌ |
@@ -113,7 +113,7 @@ Below is a list of states and how they're typically triggered, according to Feel
 |  10 | Player hits Fever | Player hits perfect | Rival side | ❌ |
 |  11 | Player hits Great | Player hits great | Rival side | ❌ |
 |  12 | Player hits Good | Player hits good | Rival side | ❌ |
-|  13 | Unknown | - | There is no knowledge over what this state is for or how it's triggered. Documentation has not been found anywhere, live or archived. | ❔ |
+|  13 | Unknown | - | There is no knowledge over what this animation is for or how it's triggered. Documentation has not been found anywhere, live or archived. | ❔ |
 |  14 | Dance | "Dance" Ojama must be active | Rival side; The character's animation will be overlayed on top of the gameplay area, disturbing the player's ability to see the notes. | ✔ |
 |  15 | Win | Clear the song with less than 100% gauge (Player Side) / Player fails the song (Rival side) | - | ✔ |
 |  16 | Lose | Fail the song (Player Side) / Player clears the song (Rival side) | - | ✔ |
