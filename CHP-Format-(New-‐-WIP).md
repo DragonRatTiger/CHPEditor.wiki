@@ -41,6 +41,23 @@ There are currently 8 possible textures that can be loaded. Every single texture
 | `#CharFace2P` | The 2P variant of `#CharFace`. If unavailable, the texture loaded by `#CharFace` is used instead. |
 | `#SelectCG2P` | The 2P variant of `#SelectCG`. While this command is not supported in FeelingPomu2nd, this command was later added to beatoraja. If unavailable, the texture loaded by `#SelectCG` is used instead. |
 
+Example :
+```
+// ------------------------
+#CharName	Chara Name
+#Artist	リュウコ
+// ------------------------
+#CharBMP	char-bmp-1p.bmp
+#CharFace	char-face-1p.bmp
+#SelectCG	char-select-1p.bmp
+#CharTex	char-tex-1p.bmp
+#CharBMP2P	char-bmp-2p.bmp
+#CharFace2P	char-face-2p.bmp
+#SelectCG2P	char-select-2p.bmp	// Not supported on FeelingPomu2nd, but is supported on beatoraja
+#CharTex2P	char-tex-2p.bmp
+// ------------------------
+```
+
 Since BMP files are commonplace for Pomyu Chara textures, they often lack an alpha channel. To utilize alphas, the bottom-right pixel of the image is used as the color key. For example, if the bottom-right pixel is RGBA`255,0,255,255`, any pixel that matches these values are not drawn on-screen.
 
 Exceptions to this rule are `CharFace`/`CharFace2P`, where the color key is always pure black (`255,255,255,255`), and `SelectCG`/`SelectCG2P`, where they have no color key.
@@ -52,6 +69,34 @@ BMP files are standard in FeelingPomu2nd, but any common image format is typical
 # Animation & Timeline
 
 CHP supports a total of 18 States, each triggered based on specific conditions in-game. Each state will play an animation either once or loop until the state changes. Required/optional/unsupported animations depends on the program.
+
+Animations are created through the use of the `#Patern`, `#Texture`, or `#Layer` commands, which contains the State ID & its frames. The speed of the animation inherits the value of `#Anime` by default, but can be modified by `#Flame` (misspelling of "frame") per state. Every animation command must have an equal number of frames, or safely fallback to the least number of frames to avoid unexpected behavior.
+
+Example :
+
+```
+#Patern	1	0203040506070809
+#Patern	1	0F0F0F0F0F0F0F0F	FEFEFEFEFEFEFEFE
+#Layer	1	2425262728292A2B	
+// There can be any number of #Patern, #Texture, and #Layer commands in a single state.
+
+#Flame	2	50
+#Patern	2	101213141516
+#Texture	2	AAABACADAEAF
+// Using the #Flame command, we can change the speed of State 2's animation to a value other than #Anime's value (which is currently 83ms per frame).
+
+#Loop	3	5
+#Patern	3	5051525354606162636465666768696A
+// Animations which can loop support the #Loop command, which lets you specify where to begin looping your animation after it plays its entire animation once.
+// This value is zero-indexed, however, meaning that "0" is considered the first frame.
+// For example, if you write "5", the animation will continue its loop beginning from the 6th frame instead of the 1st frame.
+
+#Patern	4	A0A1A2A3A4A5
+#Texture	4	B0B1B2B3B4
+#Layer	4	C0C1C2C3C4C5C6C7
+// Do not create an unequal amount of frames! This may create unintended behavior for applications not designed to handle this.
+// As a note for programmers, you should use the least number of frames as a fallback, to avoid unexpected behavior.
+```
 
 Below is a list of states and how they're typically triggered, according to FeelingPomu2nd :
 | ID  | Name | Trigger | Notes | Looping |
