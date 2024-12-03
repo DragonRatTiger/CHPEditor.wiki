@@ -2,7 +2,7 @@ CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PM
 
 # Format
 
-All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (`' '`). Empty values are ignored.
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (` `). Empty values are disposed of before the rest are processed.
 
 In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed. `/` can also be used, but must be at the very beginning of the line.
 
@@ -119,6 +119,33 @@ Below is a list of animations and how they're typically triggered, according to 
 |  16 | Lose | Fail the song (Player Side) / Player clears the song (Rival side) | - | ✔ |
 |  17 | Fever Win | Clear the song with 100% gauge | Player side | ✔ |
 |  18 | Attacked by Ojama | Rival sets off Ojama | Player side | ✔ |
+
+## Tweening
+
+Tweening is supported through the use of two dashes (`--`) for each frame tweened. When one or more are placed between two frames, it will linearly transition from point A to point B. Sprite, offset, rotation, and opacity can be tweened for a smoother animation.
+
+Tweening behavior based on how the timeline is written is still being studied, but the general behavior is like so :
+
+```
+#Anime	83
+...
+#Patern	1	02030405060708	A2----------A3
+// Gradually shift this pattern's offset from A2 to A3, starting from the millisecond the first frame begins,
+// and ending from the millisecond the last frame ends.
+// This happens in the span of 83 * 7 ms (581ms, or 0.581 seconds).
+
+#Texture	1	151515151515161616161616	FFFFFFFFFFFFFFFFFFFFFFFF	FF--------0000--------FF
+// In this, the alpha of this texture shifts from 255, to 0, and back to 255.
+// The previous tweening behavior specified above applies here as well.
+// This tween starts from the millisecond the 1st frame begins, to the millisecond the 6th frame ends.
+// After this, the next tween starts from the millisecond the 7th frame begins, to the millisecond the final frame ends.
+
+#Layer	1	B0------B1------B0
+// Tweening between sprite coordinates is legal as well, though every character i've seen has never made use of this. (Maybe they didn't know it was possible?)
+// However, the tweening behavior from the last two examples differs here.
+// Because there is only one frame between these two tweens, continuing to use the same behavior from the last two examples will produce choppy animations instead.
+// This behavior hasn't been fully explored, but the best way for programmers to handle this is to divide this frame's length by 2, and use that as your middle ground when jumping to the next tween.
+```
 
 # Commands
 
