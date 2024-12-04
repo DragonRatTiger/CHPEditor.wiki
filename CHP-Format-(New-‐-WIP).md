@@ -120,6 +120,33 @@ Below is a list of animations and how they're typically triggered, according to 
 |  17 | Fever Win | Clear the song with 100% gauge | Player side | ✔ |
 |  18 | Attacked by Ojama | Rival sets off Ojama | Player side | ✔ |
 
+## Drawing Frames
+
+After specifying sprite/offset coordinates, each index may be used as a frame through the use of `#Patern`, `#Texture`, and `#Layer` commands. Each of these commands are drawn in different layers, with `#Patern` being drawn first, `#Texture` being drawn second, and `#Layer` being drawn last. However, there can be any number of `#Patern`/`#Texture`/`#Layer` commands in a single animation, and the same command written in different lines determines what order they're drawn in, with the first instance of the same command being drawn first.
+
+`#Patern` and `#Layer` are capable of drawing sprites, and can optionally offset them as well. However, they will not draw past the boundary set by the character's `#Size`, and will be trimmed if they cross that boundary.
+
+`#Texture` is capable of drawing sprites and optionally offsetting, similarly to `#Patern` and `#Layer`. However, it's also able to cross its boundary, as well as support the ability to change their opacity and rotation. In order to utilize the ability to change opacity, frames for sprite & offset are required to be written, and can not be skipped in favor of jumping to the next adjustable property. Similarly, rotation can not be adjusted without having sprite/offset/alpha frames already written.
+
+Unlike using indexes for sprite/offset, alpha/rotation uses 00~FF (0-255), even if `#Data` were to use a value other than 16.
+
+Example :
+
+```
+#Patern	1	02030405060708	FFFFFFFFFFFFFF
+// Uses indexes #02, #03, #04, #05, #06, #07, and #08 to draw sprites, with each index's given coordinates
+// While optional, the second string of text is used to offset the sprite, and/or rescale the sprite by stretching/shrinking it to the offset's size. If excluded, the sprite will always begin drawing at coordinates 0,0 , and the sprite size will stay the same.
+// Assuming #Anime's value is set to 83, this animation will last 83ms * 7 (581ms), or 0.581 seconds.
+// This is drawn first, before #Texture and #Layer are drawn.
+
+#Texture	1	50515253545556	FAFAFAFAFEFEFE	FFFF800080FFFF	00204060402000
+// This is the only command of the three that allows for alpha & rotation to be adjusted. This is also the only command of the three that can cross the character's boundary.
+// Offset must be specified before alpha can be adjusted, and alpha must be specified before rotation can be adjusted.
+// This is drawn second, after #Patern and before #Layer are drawn.
+
+// hang on i'm tired, i'll finish writing this later
+```
+
 ## Tweening
 
 Tweening is supported through the use of two dashes (`--`) for each frame tweened. When one or more are placed between two frames, it will linearly transition from point A to point B. Sprite, offset, alpha, and rotation can be tweened for a smoother animation.
