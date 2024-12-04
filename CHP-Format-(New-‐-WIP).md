@@ -2,7 +2,7 @@ CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PM
 
 # Format
 
-All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (` `). Empty values are disposed of before the rest are processed.
+All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (` `). Empty values are disposed of before the rest are processed in order.
 
 In addition, comments can be added to a CHP file. All comments must begin with `//`, and any text written after until the next newline will not be parsed. `/` can also be used, but must be at the very beginning of the line.
 
