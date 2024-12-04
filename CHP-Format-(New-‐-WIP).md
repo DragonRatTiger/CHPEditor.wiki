@@ -122,7 +122,7 @@ Below is a list of animations and how they're typically triggered, according to 
 
 ## Tweening
 
-Tweening is supported through the use of two dashes (`--`) for each frame tweened. When one or more are placed between two frames, it will linearly transition from point A to point B. Sprite, offset, rotation, and opacity can be tweened for a smoother animation.
+Tweening is supported through the use of two dashes (`--`) for each frame tweened. When one or more are placed between two frames, it will linearly transition from point A to point B. Sprite, offset, alpha, and rotation can be tweened for a smoother animation.
 
 Tweening behavior based on how the timeline is written is still being studied, but the general behavior is like so :
 
