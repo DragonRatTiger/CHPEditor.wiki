@@ -1,5 +1,7 @@
 CHP _(**CH**ara **P**omyu?)_ files are used to display animated characters in PMS-supported applications.
 
+Below is a list of all information related to the CHP format, intended for creators to understand how this file format works, and intended for developers as a reference for how to implement support for this file format.
+
 # Format
 
 All commands begin with a `#` symbol + the name of the command, and then followed by the value(s) needed. All commands and their value(s) must be separated by tabs (`\t`) or whitespace (` `). Empty values are disposed of before the rest are processed in order.
@@ -83,7 +85,7 @@ Example :
 #Flame	2	50
 #Patern	2	101213141516
 #Texture	2	AAABACADAEAF
-// Using the #Flame command, we can change the speed of Animation 2 to a value other than #Anime's value (which is currently 83ms per frame).
+// Using the #Flame command, we can change Animation 2's framerate to a value other than #Anime's value (which is currently 83ms per frame).
 
 #Loop	3	5
 #Patern	3	5051525354606162636465666768696A
@@ -122,13 +124,13 @@ Below is a list of animations and how they're typically triggered, according to 
 
 ## Drawing Frames
 
-After specifying sprite/offset coordinates, each index may be used as a frame through the use of `#Patern`, `#Texture`, and `#Layer` commands. Each of these commands are drawn in different layers, with `#Patern` being drawn first, `#Texture` being drawn second, and `#Layer` being drawn last. However, there can be any number of `#Patern`/`#Texture`/`#Layer` commands in a single animation, and the same command written in different lines determines what order they're drawn in, with the first instance of the same command being drawn first.
+After specifying sprite/offset coordinates, each index may be used as a frame through the use of `#Patern`, `#Texture`, and `#Layer` commands. Each of these commands are drawn in different layers, with `#Patern` being drawn first, `#Texture` being drawn second, and `#Layer` being drawn last. However, there can be any number of `#Patern`/`#Texture`/`#Layer` commands in a single animation. The same command written in different lines determines what order they're drawn in, with the first instance of the command being drawn first.
 
 `#Patern` and `#Layer` are capable of drawing sprites, and can optionally offset them as well. However, they will not draw past the boundary set by the character's `#Size`, and will be trimmed if they cross that boundary.
 
 `#Texture` is capable of drawing sprites and optionally offsetting, similarly to `#Patern` and `#Layer`. However, it's also able to cross its boundary, as well as support the ability to change their opacity and rotation. In order to utilize the ability to change opacity, frames for sprite & offset are required to be written, and can not be skipped in favor of jumping to the next adjustable property. Similarly, rotation can not be adjusted without having sprite/offset/alpha frames already written.
 
-Unlike using indexes for sprite/offset, alpha/rotation uses 00~FF (0-255), even if `#Data` were to use a value other than 16.
+Unlike using indexes for sprite/offset, alpha/rotation always uses Base16 values (00~FF), even if `#Data` were to use a value other than 16.
 
 Example :
 
@@ -144,7 +146,9 @@ Example :
 // Offset must be specified before alpha can be adjusted, and alpha must be specified before rotation can be adjusted.
 // This is drawn second, after #Patern and before #Layer are drawn.
 
-// hang on i'm tired, i'll finish writing this later
+#Layer	1	90919293949596
+// Follows the same rules as #Patern.
+// This is drawn last, after #Patern and #Texture are drawn.
 ```
 
 ## Tweening
