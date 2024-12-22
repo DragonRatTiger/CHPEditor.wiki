@@ -158,7 +158,7 @@ When drawing sprites, there are some rules for developers to consider :
 - Coordinates with negative width/height are acceptable, and the sprite should be drawn as if it was flipped in those respective directions.
 - Avoid drawing any pixels past a spritesheet's boundaries.
   - In FeelingPomu2nd, any pixels outside of a spritesheet's boundaries are drawn as pure black pixels. This behavior likely isn't intended.
-- If the current animation is set to 13 (Dance), do not crop `#Patern` and `#Layer` sprites.
+- If the current animation is set to 13 (Dance), expand the crop boundary for `#Patern` and `#Layer` to fit the playfield instead.
 
 ### Handling Invalid Frames
 
