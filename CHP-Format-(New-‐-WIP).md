@@ -151,6 +151,19 @@ Example :
 // This is drawn last, after #Patern and #Texture are drawn.
 ```
 
+### Drawing Rules
+
+When drawing sprites, there are some rules for developers to consider :
+- If a sprite has a size of 0x0, or a size of 1x1, do not draw the sprite, regardless of the offset's size.
+- Coordinates with negative width/height are acceptable, and the sprite should be drawn as if it was flipped in those respective directions.
+- Avoid drawing any pixels past a spritesheet's boundaries.
+  - In FeelingPomu2nd, any pixels outside of a spritesheet's boundaries are drawn as pure black pixels. This behavior likely isn't intended.
+- If the current animation is set to 13 (Dance), do not crop `#Patern` and `#Layer` sprites.
+
+### Handling Invalid Frames
+
+Sometimes, an animation may have a frame that uses invalid chars, or goes beyond the scope of available hex values. In this case, the developer should fallback to the previous frame as a replacement for that current frame.
+
 ## Tweening
 
 Tweening is supported through the use of two dashes (`--`) for each frame tweened. When one or more are placed between two frames, it will linearly transition from point A to point B. Sprite, offset, alpha, and rotation can be tweened for a smoother animation.
