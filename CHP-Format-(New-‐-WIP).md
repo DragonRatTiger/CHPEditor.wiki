@@ -64,6 +64,10 @@ Since BMP files are commonplace for Pomyu Chara textures, they often lack an alp
 
 Exceptions to this rule are `CharFace`/`CharFace2P`, where the color key is always pure black (`255,255,255,255`), and `SelectCG`/`SelectCG2P`, where they have no color key.
 
+## 2P Textures
+
+Each texture comes with a 2P (Player 2) variant. If 2P is selected, and a 2P texture is available, the character will be drawn with a 2P texture. If 2P is selected, but a 2P texture is missing, the character will instead be drawn with its 1P texture.
+
 ## Behavior in FeelingPomu2nd
 
 BMP files are standard in FeelingPomu2nd, but any common image format is typically supported. However, FeelingPomu2nd lacks support for an alpha channel. If an image contains an alpha channel, the game will attempt to ignore it. As a result, some images with alpha channels could become distorted when loaded.
