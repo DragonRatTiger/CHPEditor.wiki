@@ -122,6 +122,10 @@ Below is a list of animations and how they're typically triggered, according to 
 |  17 | Fever Win | Clear the song with 100% gauge | Player side | ✔ |
 |  18 | Attacked by Ojama | Rival sets off Ojama | Player side | ✔ |
 
+### Legacy Chara Animations
+
+Pomyu Charas determined to be Legacy characters have slightly different behavior when switching between animations. Rather than wait for the idle animation to finish to determine the next animation, the character will immediately play its next animation as soon as a note is hit/missed, assuming its previous non-idle animation is already finished.
+
 ## Drawing Frames
 
 After specifying sprite/offset coordinates, each index may be used as a frame through the use of `#Patern`, `#Texture`, and `#Layer` commands. Each of these commands are drawn in different layers, with `#Patern` being drawn first, `#Texture` being drawn second, and `#Layer` being drawn last. However, there can be any number of `#Patern`/`#Texture`/`#Layer` commands in a single animation. The same command written in different lines determines what order they're drawn in, with the first instance of the command being drawn first.
