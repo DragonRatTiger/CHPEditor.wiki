@@ -201,3 +201,323 @@ Tweening behavior based on how the timeline is written is still being studied, b
 
 # Commands
 
+## Chara Info
+
+Text-based information about a character.
+
+### #CharName
+
+Specifies the name of the character. This text value rarely appears, and the character's Name Image is displayed instead.
+
+Example :
+```
+#CharName	太郎
+```
+
+### #Artist
+
+Specifies the creator(s) of the character. This usually includes the name of the animator, as well as anyone who assisted in this character's creation/animation (if applicable).
+
+Example :
+```
+#Artist	リュウコ
+```
+
+## Bitmaps
+
+Image files referenced for a character's animations.
+
+All file paths given are case-insensitive.
+
+### #CharBMP
+
+*Color Key: Auto or R0,G0,B0,A255*
+
+The primary image file used for a character. This image is referenced by `#Patern` and `#Layer` when displaying animation.
+
+Example :
+
+```
+#CharBMP	char-bmp-1p.bmp
+```
+
+### #CharBMP2P
+
+*Color Key: Auto or R0,G0,B0,A255*
+
+Similar to `#CharBMP`, but is used for a character's 2P palette.
+
+Example :
+
+```
+#CharBMP2P	char-bmp-2p.bmp
+```
+
+### #CharTex
+
+*Color Key: Auto or R0,G0,B0,A255*
+
+The secondary image file used by a character. Unlike `#CharBMP`, this image file is used exclusively by `#Texture`. 
+
+Example :
+
+```
+#CharTex	char-tex-1p.bmp
+```
+
+### #CharTex2P
+
+*Color Key: Auto or R0,G0,B0,A255*
+
+Similar to `#CharTex`, but is used for a character's 2P palette.
+
+Example :
+
+```
+#CharTex2P	char-tex-2p.bmp
+```
+
+### #CharFace
+
+*Color Key: R0,G0,B0,A255*
+
+A 640x480 texture which displays a character's upper-body portrait and full-body portrait. These portraits typically appear during character selection & song options in FeelingPomu2nd.
+
+FeelingPomu2nd have hard-coded rects for these portraits: `x0,y0,w256,h256` for upper-body portrait, and `x320,y0,w320,h480` for full-body portraits.
+
+Example :
+
+```
+#CharFace	char-face-1p.bmp
+```
+
+### #CharFace2P
+
+*Color Key: R0,G0,B0,A255*
+
+Similar to #CharBMP, but is used for a character's 2P palette. 
+
+Example :
+
+```
+#CharFace2P	char-face-2p.bmp
+```
+
+### #SelectCG
+
+*Color Key: None*
+
+The miniature player icon that displays during character selection in FeelingPomu2nd.
+
+Unlike the other Bitmap commands, there is no `#SelectCG2P` command available in FeelingPomu2nd.
+
+Example :
+
+```
+#SelectCG	char-select-1p.bmp
+```
+
+## Chara Settings
+
+Various settings for how character animations should be handled and displayed.
+
+### #AutoColorSet
+
+Determines if a character's spritesheets should use a color key for transparency, via. selecting the bottom-right pixel of each spritesheet. If this command is excluded from the CHP file, the color key will default to R0,G0,B0 (black). This command does not affect the color key for CharFace & SelectCG.
+
+Example :
+
+```
+#AutoColorSet
+```
+
+### #Anime
+
+Sets the default animation framerate in milliseconds. 
+
+Example :
+
+```
+#Anime	50	// 50ms is 0.05 seconds per frame, aka. 20fps
+```
+
+### #Size
+
+Sets the character's resolution in pixels. The values set the character's width and height, respectively. 167x271 is the standard resolution, but any value is possible.
+
+Example :
+
+```
+#Size	167	271
+```
+
+### #Wait
+
+Set's the character's Idle animation loop count, before determining which animation to switch to based on the user's performance.
+
+Example :
+
+```
+#Wait	1
+```
+
+### #Data
+
+Determines the hexadecimal base size, which controls how many rects can be created. The default value is 16 (16^2 -> 256 max rects).
+
+If this command is missing, this marks the character as Legacy, and only supports up to 100 rects. Refer to [Animation Data](#animation-data) for details.
+
+Example :
+
+```
+#Data	16
+```
+
+## Animation Data
+
+### #00~#FF
+
+Each entry contains a Rect (x, y, width, height), which determines which sprite to display when called, or where to position/scale that sprite when called. The maximum number of rects that can be created are determined by the value of `#Data` powered by 2. (i.e. If Data is set to 16, 256 (16^2) total Rects can be created)
+
+Note that `#00` and `#01` are used for Name Image and Background respectively (but you can still use these values in your animations). Outside of this, `#02`~`#FF` can be used for anything.
+
+These entries are case-insensitive.
+
+Example :
+
+```
+#00	1	1633	131	29
+// Assuming this file follows standard FeelingPomu2nd sizes, 131x29 is the standard resolution for name images
+#01	1	1	167	271
+// Assuming this file follows standard FeelingPomu2nd sizes, 167x271 is the standard resolution for background
+
+#02	169	1	167	271
+#03	337	1	167	271
+#04	505	1	167	271
+#05	673	1	167	271
+#06	841	1	167	271
+#07	1009	1	167	271
+#08	1177	1	167	271
+
+#09	1	273	167	271
+#0A	169	273	167	271
+#0B	337	273	167	271
+#0C	505	273	167	271
+#0D	673	273	167	271
+#0E	841	273	167	271
+#0F	1009	273	167	271
+#10	1177	273	167	271
+```
+
+However, legacy Pomyu Charas only use integers to register Rect entries, despite their animations still calling for hexadecimal values. This means that legacy Pomyu Charas can only use up to 100 Rects (`#0`~`#99`) no matter what.
+
+### #Flame
+
+Overrides `#Anime` for the specified animation. (This command name is a misspelling of "Frame".)
+
+Example :
+
+```
+#Flame	14	75	// Set State 14 (Dance) animation speed to 75ms per frame
+```
+
+### #Loop
+
+Determines at which frame to begin looping the rest of the specified animation. This command only applies to animations that are intended to constantly play, such as clear animations (Lose/Win/Fever Win), Ojama/Disturb animations, and Dance animation.
+
+Example :
+
+```
+#Loop	15	9	// Loop from frame #9 onwards
+```
+
+## Timeline Data
+
+These commands will display frames based on the entries listed. More information on how these work can be found [here](#drawing-frames).
+
+None of these commands are explicitly required, and an animation can have no keyframes at all.
+
+### #Patern
+
+The first animation command, drawn below `#Texture` and `#Layer`. `#CharBMP` is used for this command.
+
+(This command name is a misspelling of "Pattern".)
+
+Example :
+
+```
+#Patern	1	0203040506070809	// Uses entries #02, #03, #04, #05, #06, #07, #08, and #09
+```
+
+### #Texture
+
+The second and most advanced animation command, drawn on top of `#Patern` and drawn below `#Layer`. `#CharTex` is used for this command.
+
+Example :
+
+```
+#Texture	07	101010101010	C0C0C0C0C0C0	00--FFFF--00	00--------80
+```
+
+### #Layer
+
+The final animation command, drawn on top of `#Patern` and `#Texture`. `#CharBMP` is used for this command.
+
+Example :
+
+```
+#Layer	06	B0B1B2B3B4B5B6B7	FFFFC4C5C6C7FFFF
+```
+
+## Beatoraja Exclusive Commands
+
+Pomyu Chara support was added to beatoraja on Feburary 2018, and with it came a few new commands.
+
+These commands have not been researched, mainly due to a lack of beatoraja skins and characters that make researching these behaviors possible. Everything listed below is speculated behavior.
+
+### #SelectCG2P
+
+*Color Key: None*
+
+Similar to `#SelectCG`, but is used for a character's 2P palette.
+
+Example :
+```
+#SelectCG2P	char-select-2p.bmp
+```
+
+### #CharFaceUpperSize / #CharFaceAllSize
+
+Overrides the default, hard-coded rects for `#CharFace`.
+
+Example :
+
+```
+#CharFaceUpperSize	0	0	320	320
+#CharFaceAllSize	320	0	480	640
+```
+
+### #Frame
+
+Alternate command name for `#Flame`.
+
+### #Pattern
+
+Alternate command name for `#Patern`.
+
+***
+
+
+# Sources
+
+Documentation on the CHP file format, as well as the creation of CHPEditor itself, would not be possible without the previous documentation created several years ago, now preserved by The Internet Archive. There is still more research to be done.
+
+Colorful Canvas Series Portal : https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/
+
+Story of Namidaame - Pomyu Chara Creation Course Part I : https://web.archive.org/web/20220812155722/http://storyof.namidaame.com/yy_pce.htm
+
+Story of Namidaame - Pomyu Chara Creation Course Part II : https://web.archive.org/web/20220812151526/http://storyof.namidaame.com/yy_tec.htm
+
+Yukiiro's Pomyu Chara Webpage : https://web.archive.org/web/20151004013142/http://yukiiro.info/pomu/
+
+beatoraja's Pomyu Chara loader Java file : https://github.com/exch-bms2/beatoraja/blob/master/src/bms/player/beatoraja/skin/PomyuCharaLoader.java
