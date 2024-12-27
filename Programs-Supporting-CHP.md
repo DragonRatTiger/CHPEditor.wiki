@@ -79,7 +79,7 @@ beatoraja is the only other program that supports Pomyu Charas. However, Pomyu C
 | `#Artist` | ❌ | - |
 | `#Anime` | ✔ | - |
 | `#Size` | ✔ | - |
-| `#Data` | ✔ (16 or 36) | Base36 support added in beatoraja. |
+| `#Data` | ⚠ (16 or 36) | Base36 support added in beatoraja. If missing, #Data defaults to 16, breaking Legacy support. |
 | `#CharBMP` | ✔ | - |
 | `#CharBMP2P` | ✔ | - |
 | `#CharTex` | ✔ | - |
