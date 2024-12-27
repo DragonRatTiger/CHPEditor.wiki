@@ -60,7 +60,7 @@ Images with alpha channels are not supported, and will appear warped if the user
 |  10 | Player hits Fever | ✔ | - |
 |  11 | Player hits Great | ✔ | - |
 |  12 | Player hits Good | ✔ | - |
-|  13 | Unknown | ❌ | - |
+|  13 | Unknown | ❔ | - |
 |  14 | Dance | ✔ | - |
 |  15 | Win | ✔ | - |
 |  16 | Lose | ✔ | - |
