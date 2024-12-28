@@ -363,7 +363,7 @@ Example :
 
 ### #Data
 
-Determines the hexadecimal base size, which controls how many rects can be created. The default value is 16 (16^2 -> 256 max rects).
+Determines the hexadecimal base size, which controls how many rects can be created. The value most often used is 16 (16^2 -> 256 max rects).
 
 If this command is missing, this marks the character as Legacy, and only supports up to 100 rects. Refer to [Animation Data](#animation-data) for details.
 
