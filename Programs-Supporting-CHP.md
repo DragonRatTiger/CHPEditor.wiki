@@ -11,7 +11,7 @@ Below is a list of programs that will load & display CHP files; Support varies b
 
 FeelingPoMu2nd provides the best support for Pomyu Charas, despite its 20+ year age. However, users may have a degraded experience if running Windows 8 or higher. Ryzen CPUs are also known to not render the game's graphics correctly.
 
-Images with alpha channels are not supported, and will appear warped if the user attempts to load them.
+Images with alpha channels are not supported, and may appear warped if the user attempts to load them.
 
 ## Commands
 
