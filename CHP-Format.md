@@ -62,7 +62,7 @@ Example :
 
 Since BMP files are commonplace for Pomyu Chara textures, they often lack an alpha channel. To utilize alphas, the bottom-right pixel of the image is used as the color key. For example, if the bottom-right pixel is RGBA`255,0,255,255`, any pixel that matches these values are not drawn on-screen.
 
-Exceptions to this rule are `CharFace`/`CharFace2P`, where the color key is always pure black (`255,255,255,255`), and `SelectCG`/`SelectCG2P`, where they have no color key.
+Exceptions to this rule are `CharFace`/`CharFace2P`, where the color key is always pure black (`0,0,0,255`), and `SelectCG`/`SelectCG2P`, where they have no color key.
 
 ## 2P Textures
 
