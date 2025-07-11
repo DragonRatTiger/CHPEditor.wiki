@@ -7,7 +7,7 @@ Below is a list of programs that will load & display CHP files; Support varies b
 | ❌ | No support |
 | ❔ | Unknown |
 
-# [FeelingPoMu2nd](https://web.archive.org/web/20231230150503/https://pmcc.nekokan.dyndns.info/)
+# [FeelingPoMu2nd](https://pmcc.nekokan.dyndns.info/)
 
 **(NOTICE: This program does not work on Windows 11.)**
 
