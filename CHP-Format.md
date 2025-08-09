@@ -162,7 +162,7 @@ Example :
 ### Drawing Rules
 
 When drawing sprites, there are some rules for developers to consider :
-- If a sprite has a size of 0x0, or a size of 1x1, do not draw the sprite, regardless of the offset's size.
+- If a sprite has a width and/or height of 0 pixels, or a size of 1x1, do not draw the sprite, regardless of the offset's size.
 - Coordinates with negative width/height are acceptable, and the sprite should be drawn as if it was flipped in those respective directions.
 - Avoid drawing any pixels past a spritesheet's boundaries.
   - In FeelingPomu2nd, any pixels outside of a spritesheet's boundaries are drawn as pure black pixels. This behavior likely isn't intended.
