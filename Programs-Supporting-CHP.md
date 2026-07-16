@@ -21,7 +21,7 @@ Images with alpha channels are not supported, and may appear warped if the user 
 | `#Artist` | ✔ | - |
 | `#Anime` | ✔ | - |
 | `#Size` | ✔ | - |
-| `#Data` | ✔ (16 only) | If this command is missing entirely, the character is marked as Legacy. As a result, indexes are parsed in numerical format instead of hexidecimal format, and the character may only support up to 100 rects (0~99). |
+| `#Data` | ✔ (16 only) | If this command is missing entirely, the character is marked as Legacy. As a result, indexes are parsed in numerical format instead of hexadecimal format, and the character may only support up to 100 rects (0~99). |
 | `#CharBMP` | ✔ | - |
 | `#CharBMP2P` | ✔ | - |
 | `#CharTex` | ✔ | - |
